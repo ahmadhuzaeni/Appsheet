@@ -1,0 +1,81 @@
+IF(
+  AND(
+    NOT(ISBLANK(LEFT([BARCODE ID BARU], 2))),
+    COUNT(SPLIT([BARCODE ID BARU], "-")) = 10
+  ),
+  IF(
+    AND(
+      INDEX(SPLIT([BARCODE ID BARU], "-"), 4) = "",
+      INDEX(SPLIT([BARCODE ID BARU], "-"), 5) = ""
+    ),
+    "NO GRADE",
+    INDEX(SPLIT([BARCODE ID BARU], "-"), 6) & IF(NOT(ISBLANK(INDEX(SPLIT([BARCODE ID BARU], "-"), 7))), "-" & INDEX(SPLIT([BARCODE ID BARU], "-"), 7), "") & IF(NOT(ISBLANK(INDEX(SPLIT([BARCODE ID BARU], "-"), 8))), "-" & INDEX(SPLIT([BARCODE ID BARU], "-"), 8), "")
+  ),
+  IF(
+    AND(
+      NOT(ISBLANK(LEFT([BARCODE ID BARU], 2))),
+      COUNT(SPLIT([BARCODE ID BARU], "-")) = 9
+    ),
+    IF(
+      AND(
+        INDEX(SPLIT([BARCODE ID BARU], "-"), 5) = "",
+        INDEX(SPLIT([BARCODE ID BARU], "-"), 6) = "",
+        INDEX(SPLIT([BARCODE ID BARU], "-"), 7) = "",
+        INDEX(SPLIT([BARCODE ID BARU], "-"), 8) = ""
+      ),
+      "NO GRADE",
+      IF(
+        AND(
+          INDEX(SPLIT([BARCODE ID BARU], "-"), 4) = "",
+          INDEX(SPLIT([BARCODE ID BARU], "-"), 5) = ""
+        ),
+        INDEX(SPLIT([BARCODE ID BARU], "-"), 6) & IF(NOT(ISBLANK(INDEX(SPLIT([BARCODE ID BARU], "-"), 7))), "-" & INDEX(SPLIT([BARCODE ID BARU], "-"), 7), ""),
+        INDEX(SPLIT([BARCODE ID BARU], "-"), 5) & IF(NOT(ISBLANK(INDEX(SPLIT([BARCODE ID BARU], "-"), 6))), "-" & INDEX(SPLIT([BARCODE ID BARU], "-"), 6), "") & IF(NOT(ISBLANK(INDEX(SPLIT([BARCODE ID BARU], "-"), 7))), "-" & INDEX(SPLIT([BARCODE ID BARU], "-"), 7), "")
+      )
+    ),
+    IF(
+      AND(
+        NOT(ISBLANK(LEFT([BARCODE ID BARU], 2))),
+        COUNT(SPLIT([BARCODE ID BARU], "-")) = 8
+      ),
+      IF(
+        AND(
+          INDEX(SPLIT([BARCODE ID BARU], "-"), 5) = "",
+          INDEX(SPLIT([BARCODE ID BARU], "-"), 6) = "",
+          INDEX(SPLIT([BARCODE ID BARU], "-"), 7) = ""
+        ),
+        "NO GRADE",
+        IF(
+          AND(
+            INDEX(SPLIT([BARCODE ID BARU], "-"), 4) = "",
+            INDEX(SPLIT([BARCODE ID BARU], "-"), 5) = ""
+          ),
+          INDEX(SPLIT([BARCODE ID BARU], "-"), 6),
+          INDEX(SPLIT([BARCODE ID BARU], "-"), 5) & IF(NOT(ISBLANK(INDEX(SPLIT([BARCODE ID BARU], "-"), 6))), "-" & INDEX(SPLIT([BARCODE ID BARU], "-"), 6), "")
+        )
+      ),
+      IF(
+        AND(
+          NOT(ISBLANK(LEFT([BARCODE ID BARU], 2))),
+          COUNT(SPLIT([BARCODE ID BARU], "-")) = 7
+        ),
+        IF(
+          AND(
+            INDEX(SPLIT([BARCODE ID BARU], "-"), 4) = "",
+            INDEX(SPLIT([BARCODE ID BARU], "-"), 5) = ""
+          ),
+          "NO GRADE",
+          INDEX(SPLIT([BARCODE ID BARU], "-"), 5) & IF(NOT(ISBLANK(INDEX(SPLIT([BARCODE ID BARU], "-"), 6))), "-" & INDEX(SPLIT([BARCODE ID BARU], "-"), 6), "")
+        ),
+        IF(
+          AND(
+            NOT(ISBLANK(LEFT([BARCODE ID BARU], 2))),
+            COUNT(SPLIT([BARCODE ID BARU], "-")) = 6
+          ),
+          "NO GRADE",
+          "NO GRADE"
+        )
+      )
+    )
+  )
+)
